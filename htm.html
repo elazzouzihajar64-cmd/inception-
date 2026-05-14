@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Inception Club | Innovation & Découverte – UCD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy:    #08192e;
+            --deep:    #0d2340;
+            --blue:    #1459a8;
+            --sky:     #2e8be6;
+            --accent:  #ffce47;
+            --light:   #edf4ff;
+            --white:   #ffffff;
+            --muted:   #6b87a8;
+            --text:    #1a2e45;
+            --radius:  20px;
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        /* ─── HEADER ─────────────────────────────── */
+        header {
+            position: sticky; top: 0; z-index: 200;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(20,89,168,0.08);
+        }
+
+        .hdr-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 0 32px;
+            height: 68px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800; font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        .logo span { color: var(--sky); }
+
+        nav { display: flex; align-items: center; gap: 2rem; }
+
+        nav a {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem; font-weight: 500;
+            color: var(--text); text-decoration: none;
+            transition: color .2s;
+        }
+        nav a:hover { color: var(--sky); }
+
+        .nav-cta {
+            background: var(--navy); color: var(--white) !important;
+            padding: .5rem 1.2rem; border-radius: 100px;
+            font-weight: 600 !important; font-size: 0.85rem !important;
+            transition: background .2s, transform .15s !important;
+        }
+        .nav-cta:hover { background: var(--blue) !important; transform: translateY(-1px); }
+
+        .lang-toggle { display:flex; gap:.5rem; margin-left:.5rem; }
+        .lang-toggle button {
+            background: none; border: none; cursor: pointer;
+            font-family: 'Syne', sans-serif; font-size: .8rem; font-weight: 700;
+            color: var(--muted); padding: .25rem .5rem; border-radius: 6px;
+            transition: .15s;
+        }
+        .lang-toggle button.active { color: var(--navy); background: var(--light); }
+
+        .burger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; padding: 4px;
+        }
+        .burger span { display:block; width:22px; height:2px; background:var(--navy); border-radius:2px; transition:.25s; }
+
+        /* ─── HERO ────────────────────────────────── */
+        .hero {
+            min-height: 92vh;
+            display: flex; align-items: center;
+            background: var(--navy);
+            position: relative; overflow: hidden;
+        }
+
+        /* Mesh background */
+        .hero::before {
+            content:'';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 80% 20%, rgba(46,139,230,.25) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 10% 80%, rgba(20,89,168,.3) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Grid lines */
+        .hero::after {
+            content:'';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(46,139,230,.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(46,139,230,.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width:1200px; margin: 0 auto; padding: 80px 32px;
+            position: relative; z-index: 1;
+            display: flex; align-items: center; gap: 4rem; flex-wrap: wrap;
+        }
+
+        .hero-text { flex: 1.3; min-width: 280px; }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: .5rem;
+            background: rgba(46,139,230,.15);
+            border: 1px solid rgba(46,139,230,.3);
+            color: #8ec9ff;
+            padding: .4rem 1rem; border-radius: 100px;
+            font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+            margin-bottom: 1.8rem;
+            animation: fadeUp .6s ease both;
+        }
+
+        .hero-text h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+            font-weight: 800; line-height: 1.07;
+            color: var(--white); letter-spacing: -.03em;
+            margin-bottom: 1.4rem;
+            animation: fadeUp .7s .1s ease both;
+        }
+
+        .hero-text h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem; color: rgba(255,255,255,.65);
+            max-width: 500px; line-height: 1.65;
+            margin-bottom: 2.2rem;
+            animation: fadeUp .7s .2s ease both;
+        }
+
+        .hero-btns {
+            display: flex; flex-wrap: wrap; gap: 1rem;
+            animation: fadeUp .7s .3s ease both;
+        }
+
+        .btn-hero {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600; font-size: .95rem;
+            padding: .85rem 1.8rem; border-radius: 100px;
+            text-decoration: none; transition: .2s;
+            display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .btn-hero.primary {
+            background: var(--accent); color: var(--navy);
+        }
+        .btn-hero.primary:hover { background: #ffd96a; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(255,206,71,.25); }
+
+        .btn-hero.ghost {
+            background: transparent;
+            border: 1.5px solid rgba(255,255,255,.25);
+            color: rgba(255,255,255,.85);
+        }
+        .btn-hero.ghost:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.06); }
+
+        /* Hero card */
+        .hero-card {
+            flex: 0.85; min-width: 260px;
+            animation: fadeUp .8s .25s ease both;
+        }
+
+        .card-glass {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 28px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .card-glass .club-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem; font-weight: 800;
+            color: var(--white); margin-bottom: .3rem;
+        }
+        .card-glass .club-sub {
+            font-size: .85rem; color: rgba(255,255,255,.5); margin-bottom: 1.6rem;
+        }
+
+        .stat-row {
+            display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            flex: 1; min-width: 80px;
+            background: rgba(255,255,255,.07);
+            border-radius: 14px; padding: .9rem;
+            text-align: center;
+        }
+        .stat-item .num {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem; font-weight: 800; color: var(--accent);
+            display: block;
+        }
+        .stat-item .lbl {
+            font-size: .7rem; color: rgba(255,255,255,.45); font-weight: 500; margin-top: .2rem;
+        }
+
+        .tag-cloud { display:flex; flex-wrap:wrap; gap:.5rem; }
+        .tag {
+            background: rgba(46,139,230,.2);
+            border: 1px solid rgba(46,139,230,.3);
+            color: #8ec9ff;
+            font-size: .75rem; font-weight: 600;
+            padding: .3rem .8rem; border-radius: 100px;
+        }
+
+        /* ─── CONTAINER UTIL ──────────────────────── */
+        .wrap { max-width:1200px; margin:0 auto; padding:0 32px; }
+
+        /* ─── ACTIVITIES ──────────────────────────── */
+        .activities {
+            padding: 7rem 0;
+            background: var(--white);
+        }
+
+        .sec-label {
+            font-family: 'Syne', sans-serif;
+            font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+            color: var(--sky); text-transform: uppercase;
+            margin-bottom: .8rem;
+        }
+
+        .sec-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 800; color: var(--navy);
+            letter-spacing: -.02em; line-height: 1.1;
+            margin-bottom: 3.5rem;
+        }
+
+        .act-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .act-card {
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid #e4edf8;
+            transition: .25s;
+            position: relative; overflow: hidden;
+            background: var(--white);
+        }
+
+        .act-card::before {
+            content:''; position:absolute; inset:0;
+            background: linear-gradient(135deg, var(--light) 0%, transparent 60%);
+            opacity: 0; transition: .3s;
+        }
+        .act-card:hover::before { opacity: 1; }
+        .act-card:hover {
+            border-color: #b5d1f5;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(20,89,168,.07);
+        }
+
+        .act-icon {
+            width: 52px; height: 52px;
+            background: var(--light);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1.2rem;
+        }
+
+        .act-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--navy); margin-bottom: .6rem;
+        }
+
+        .act-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+        /* ─── QUOTE / CTA BAND ────────────────────── */
+        .band {
+            background: var(--navy);
+            padding: 5rem 0;
+            position: relative; overflow: hidden;
+        }
+        .band::before {
+            content:'';
+            position:absolute; inset:0;
+            background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(46,139,230,.12), transparent);
+            pointer-events:none;
+        }
+        .band-inner { position:relative; z-index:1; text-align:center; }
+
+        .band blockquote {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 700; color: var(--white);
+            max-width: 700px; margin: 0 auto 2rem;
+            line-height: 1.35; letter-spacing: -.01em;
+        }
+        .band blockquote em { color: var(--accent); font-style: normal; }
+
+        .pill-row {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem;
+            margin-bottom: 2.5rem;
+        }
+        .pill {
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.15);
+            color: rgba(255,255,255,.8);
+            font-size: .82rem; font-weight: 500;
+            padding: .45rem 1rem; border-radius: 100px;
+        }
+
+        .band-cta {
+            background: var(--accent); color: var(--navy);
+            padding: .9rem 2.2rem; border-radius: 100px;
+            font-weight: 700; font-size: 1rem;
+            text-decoration: none; display: inline-flex; align-items:center; gap:.5rem;
+            transition: .2s;
+        }
+        .band-cta:hover { background: #ffd96a; transform: translateY(-2px); box-shadow: 0 14px 28px rgba(255,206,71,.2); }
+
+        /* ─── ABOUT ───────────────────────────────── */
+        .about {
+            padding: 7rem 0;
+            background: var(--light);
+        }
+
+        .about-flex {
+            display: flex; gap: 4rem; align-items: center; flex-wrap: wrap;
+        }
+
+        .about-text { flex: 1.2; min-width: 260px; }
+        .about-text p {
+            font-size: 1rem; color: #3a5272; line-height: 1.75; margin-bottom: 1.2rem;
+        }
+
+        .about-visual { flex: 0.9; min-width: 240px; }
+
+        .values-list { list-style:none; display:flex; flex-direction:column; gap:.75rem; }
+        .values-list li {
+            display: flex; align-items: flex-start; gap: .8rem;
+            background: var(--white); border-radius: 14px;
+            padding: .9rem 1.1rem;
+            border: 1px solid #dae6f5;
+            font-size: .9rem; color: var(--text);
+        }
+        .values-list li .vi { font-size: 1.1rem; flex-shrink: 0; margin-top:.05rem; }
+
+        /* ─── CONTACT ─────────────────────────────── */
+        .contact-sec {
+            padding: 7rem 0;
+            background: var(--white);
+        }
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+            align-items: start;
+        }
+        @media (max-width: 700px) { .contact-grid { grid-template-columns:1fr; } }
+
+        .contact-info h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem; font-weight: 800; color: var(--navy);
+            margin-bottom: 1rem; letter-spacing: -.02em;
+        }
+        .contact-info p { color: var(--muted); font-size: .95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+
+        .contact-item {
+            display:flex; align-items:center; gap:.75rem;
+            font-size: .9rem; color: var(--text); margin-bottom: .6rem;
+        }
+        .contact-item .ci { font-size:1rem; }
+
+        .contact-form {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid #dae6f5;
+        }
+
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block; font-size: .8rem; font-weight: 600;
+            color: var(--navy); margin-bottom: .4rem; letter-spacing: .02em;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--white); border: 1.5px solid #ccdcef;
+            border-radius: 12px; padding: .7rem 1rem;
+            font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--text);
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--sky);
+            box-shadow: 0 0 0 3px rgba(46,139,230,.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        .form-submit {
+            width: 100%;
+            background: var(--navy); color: var(--white);
+            border: none; border-radius: 100px;
+            padding: .9rem; font-family: 'Syne', sans-serif;
+            font-size: .95rem; font-weight: 700; cursor: pointer;
+            transition: .2s;
+        }
+        .form-submit:hover { background: var(--blue); transform: translateY(-1px); box-shadow: 0 10px 20px rgba(20,89,168,.2); }
+
+        /* ─── FOOTER ──────────────────────────────── */
+        footer {
+            background: #06111f;
+            padding: 3rem 0 2rem;
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+        .footer-inner {
+            max-width:1200px; margin: 0 auto; padding: 0 32px;
+            display: flex; flex-direction:column; align-items:center; gap:1.2rem;
+        }
+        .footer-logo {
+            font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem;
+            color: var(--white);
+        }
+        .footer-logo span { color: var(--sky); }
+        .footer-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem; }
+        .footer-nav a {
+            color: rgba(255,255,255,.45); font-size:.85rem;
+            text-decoration:none; transition:.15s;
+        }
+        .footer-nav a:hover { color: rgba(255,255,255,.85); }
+        .footer-copy {
+            font-size: .75rem; color: rgba(255,255,255,.25); text-align:center;
+        }
+
+        /* ─── KEYFRAMES ───────────────────────────── */
+        @keyframes fadeUp {
+            from { opacity:0; transform: translateY(22px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+
+        /* ─── MOBILE ──────────────────────────────── */
+        @media (max-width: 860px) {
+            .hdr-nav { display:none; flex-direction:column; gap:1rem;
+                position:absolute; top:68px; left:0; right:0;
+                background: rgba(255,255,255,.97); backdrop-filter:blur(14px);
+                padding:1.5rem 32px; border-bottom:1px solid rgba(20,89,168,.08);
+            }
+            .hdr-nav.open { display:flex; }
+            .burger { display:flex; }
+            .hero-inner { flex-direction:column; padding:60px 24px; text-align:center; }
+            .hero-text h1 { font-size: 2.6rem; }
+            .hero-btns { justify-content:center; }
+            .hero-card { width:100%; }
+            .about-flex { flex-direction:column; }
+            .act-grid { grid-template-columns:1fr; }
+            .wrap { padding:0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ════════════════════════════════════════════ -->
+<header>
+    <div class="hdr-inner">
+        <a href="#home" class="logo">INCEPTION<span>.</span>UCD</a>
+
+        <nav class="hdr-nav" id="navMenu">
+            <a href="#home">Accueil</a>
+            <a href="#activites">Activités</a>
+            <a href="#about">À propos</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-cta">Rejoindre →</a>
+            <div class="lang-toggle">
+                <button class="active" id="btn-fr">FR</button>
+                <button id="btn-ar">AR</button>
+            </div>
+        </nav>
+
+        <button class="burger" id="burgerBtn" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ═══ HERO ══════════════════════════════════════════════ -->
+<section class="hero" id="home">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="badge">✦ Université Chouaïb Doukkali</div>
+            <h1>Créer.<br><em>Innover.</em><br>S'élever.</h1>
+            <p>
+                Un espace d'innovation, de découverte et de développement 
+                personnel pour les étudiants de l'UCD — où chaque idée 
+                trouve sa voie.
+            </p>
+            <div class="hero-btns">
+                <a href="#activites" class="btn-hero primary">Nos activités →</a>
+                <a href="#contact" class="btn-hero ghost">Rejoindre le club</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="card-glass">
+                <div class="club-name">🚀 Inception Club</div>
+                <div class="club-sub">Innovation & Développement — UCD</div>
+                <div class="stat-row">
+                    <div class="stat-item">
+                        <span class="num">80+</span>
+                        <span class="lbl">membres</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="num">15</span>
+                        <span class="lbl">projets</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="num">3</span>
+                        <span class="lbl">pôles</span>
+                    </div>
+                </div>
+                <div class="tag-cloud">
+                    <span class="tag">💡 Hackathons</span>
+                    <span class="tag">🎤 Leadership</span>
+                    <span class="tag">⚽ Sport</span>
+                    <span class="tag">🤝 Mentorat</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ ACTIVITIES ════════════════════════════════════════ -->
+<section class="activities" id="activites">
+    <div class="wrap">
+        <div class="sec-label">Ce que nous faisons</div>
+        <h2 class="sec-title">Nos activités phares</h2>
+        <div class="act-grid">
+            <div class="act-card">
+                <div class="act-icon">🧠</div>
+                <h3>Innovation Labs</h3>
+                <p>Hackathons, ateliers créatifs et prototypage pour donner vie à vos idées les plus ambitieuses. Un terrain de jeu pour l'imagination.</p>
+            </div>
+            <div class="act-card">
+                <div class="act-icon">⚽</div>
+                <h3>Sport & Bien-être</h3>
+                <p>Tournois, running collectif, yoga et développement de l'esprit d'équipe. L'équilibre corps-esprit au service de la réussite.</p>
+            </div>
+            <div class="act-card">
+                <div class="act-icon">🎤</div>
+                <h3>Leadership & Soft Skills</h3>
+                <p>Ateliers prise de parole, gestion de projet et mentorat. Devenez l'acteur du changement que vous souhaitez voir.</p>
+            </div>
+            <div class="act-card">
+                <div class="act-icon">🎨</div>
+                <h3>Créativité & Design</h3>
+                <p>Ateliers de design thinking, création de contenu et communication visuelle pour exprimer vos idées avec impact.</p>
+            </div>
+            <div class="act-card">
+                <div class="act-icon">🌐</div>
+                <h3>Networking & Événements</h3>
+                <p>Conférences, tables rondes avec des professionnels et sorties culturelles pour élargir votre horizon.</p>
+            </div>
+            <div class="act-card">
+                <div class="act-icon">📚</div>
+                <h3>Développement personnel</h3>
+                <p>Programmes de mentoring, cercles de lecture et séances de coaching pour révéler votre plein potentiel.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ QUOTE BAND ════════════════════════════════════════ -->
+<section class="band">
+    <div class="wrap band-inner">
+        <blockquote>
+            "L'innovation naît de la rencontre entre <em>passion</em>, 
+            rigueur et <em>audace</em>."
+        </blockquote>
+        <div class="pill-row">
+            <span class="pill">👥 80+ membres actifs</span>
+            <span class="pill">🎓 Université Chouaïb Doukkali</span>
+            <span class="pill">🚀 15 projets innovants</span>
+            <span class="pill">🏆 Make it happen</span>
+        </div>
+        <a href="#contact" class="band-cta">Rejoindre le club →</a>
+    </div>
+</section>
+
+<!-- ═══ ABOUT ══════════════════════════════════════════════ -->
+<section class="about" id="about">
+    <div class="wrap">
+        <div class="about-flex">
+            <div class="about-text">
+                <div class="sec-label">Notre identité</div>
+                <h2 class="sec-title">Qui sommes-nous ?</h2>
+                <p>
+                    Inception Club est un espace d'innovation et de développement personnel 
+                    né à l'Université Chouaïb Doukkali. Nous réunissons des étudiants passionnés 
+                    qui partagent une vision : transformer les idées en réalités.
+                </p>
+                <p>
+                    Notre club est le lieu où la curiosité rencontre l'action — un collectif 
+                    ouvert à tous ceux qui veulent apprendre, créer et grandir ensemble.
+                </p>
+            </div>
+            <div class="about-visual">
+                <ul class="values-list">
+                    <li><span class="vi">🔥</span><div><strong>Passion</strong> — Nous croyons en la force des idées et de l'enthousiasme.</div></li>
+                    <li><span class="vi">🤝</span><div><strong>Collectif</strong> — Chaque membre apporte sa pierre à l'édifice.</div></li>
+                    <li><span class="vi">💡</span><div><strong>Innovation</strong> — Penser différemment et oser expérimenter.</div></li>
+                    <li><span class="vi">🎯</span><div><strong>Impact</strong> — Des actions concrètes pour un avenir meilleur.</div></li>
+                    <li><span class="vi">🌱</span><div><strong>Croissance</strong> — Se dépasser chaque jour, ensemble.</div></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════ -->
+<section class="contact-sec" id="contact">
+    <div class="wrap">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="sec-label">Nous rejoindre</div>
+                <h2>Prêt à faire partie de l'aventure ?</h2>
+                <p>
+                    Construisons ensemble un espace de découverte, d'impact et de 
+                    dépassement de soi à l'UCD. Toutes les filières, tous les niveaux.
+                </p>
+                <div class="contact-item"><span class="ci">📍</span> Université Chouaïb Doukkali, El Jadida</div>
+                <div class="contact-item"><span class="ci">📧</span> inception@ucd.ac.ma</div>
+                <div class="contact-item"><span class="ci">📱</span> Instagram : @inceptionclub.ucd</div>
+            </div>
+            <div class="contact-form">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label>Email universitaire</label>
+                    <input type="email" placeholder="prenom.nom@ucd.ac.ma">
+                </div>
+                <div class="form-group">
+                    <label>Filière / Département</label>
+                    <input type="text" placeholder="ex: Informatique, Économie…">
+                </div>
+                <div class="form-group">
+                    <label>Pôle d'intérêt</label>
+                    <select>
+                        <option value="">Choisir un pôle</option>
+                        <option>Innovation & Tech</option>
+                        <option>Sport & Bien-être</option>
+                        <option>Leadership & Soft Skills</option>
+                        <option>Créativité & Design</option>
+                        <option>Tous les pôles</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mot de motivation (optionnel)</label>
+                    <textarea placeholder="Pourquoi souhaitez-vous rejoindre Inception Club ?"></textarea>
+                </div>
+                <button class="form-submit" type="button">Envoyer ma candidature →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">INCEPTION<span>.</span>UCD</div>
+        <nav class="footer-nav">
+            <a href="#home">Accueil</a>
+            <a href="#activites">Activités</a>
+            <a href="#about">À propos</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <p class="footer-copy">
+            © 2025 Inception Club — Université Chouaïb Doukkali<br>
+            Innovation, Sport & Développement personnel
+        </p>
+    </div>
+</footer>
+
+<script>
+    // ── Burger menu ──
+    const burger = document.getElementById('burgerBtn');
+    const nav    = document.getElementById('navMenu');
+    burger.addEventListener('click', () => {
+        nav.classList.toggle('open');
+    });
+
+    // ── Lang switch ──
+    const btnFr = document.getElementById('btn-fr');
+    const btnAr = document.getElementById('btn-ar');
+    btnFr.addEventListener('click', () => {
+        btnFr.classList.add('active'); btnAr.classList.remove('active');
+    });
+    btnAr.addEventListener('click', () => {
+        btnAr.classList.add('active'); btnFr.classList.remove('active');
+        // RTL can be implemented here
+    });
+
+    // ── Scroll-reveal (Intersection Observer) ──
+    const cards = document.querySelectorAll('.act-card, .values-list li');
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                e.target.style.animationDelay = (i * 0.07) + 's';
+                e.target.style.animation = 'fadeUp .55s ease both';
+                io.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    cards.forEach(c => io.observe(c));
+
+    // ── Form submit feedback ──
+    document.querySelector('.form-submit').addEventListener('click', function() {
+        this.textContent = '✓ Candidature envoyée !';
+        this.style.background = '#1459a8';
+        this.disabled = true;
+    });
+</script>
+</body>
+</html>
